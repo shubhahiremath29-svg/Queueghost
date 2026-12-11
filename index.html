@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QueueGhost | Smart Queue Predictor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">Q</span><div><h1>QueueGhost</h1><p>Know your wait. Use your time.</p></div></div>
+    <span class="live"><i></i> LOCAL DEMO</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">SMART QUEUE MANAGEMENT</p><h2>Waiting should never be a mystery.</h2>
+      <p class="sub">A simple, privacy-friendly system that estimates queue waiting time from actual service activity.</p></div>
+      <div class="hero-icon">⏱</div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="visitor">Visitor</button>
+      <button class="tab" data-tab="staff">Staff desk</button>
+      <button class="tab" data-tab="dashboard">Analytics</button>
+    </nav>
+
+    <section id="visitor" class="panel active">
+      <div class="section-head"><div><p class="eyebrow">YOUR VISIT</p><h2>Join the queue</h2></div><span class="pill">No account needed</span></div>
+      <div class="grid two">
+        <div class="card">
+          <label for="visitorName">Name or nickname (optional)</label>
+          <input id="visitorName" maxlength="24" placeholder="e.g. Visitor 1">
+          <label for="serviceType">Choose service</label>
+          <select id="serviceType"><option>General enquiry</option><option>Document verification</option><option>Fee payment</option><option>Other</option></select>
+          <button id="joinBtn" class="primary full">Get my queue ticket</button>
+          <p class="small muted">Use a nickname only. Do not enter private or sensitive information.</p>
+        </div>
+        <div class="card ticket-card">
+          <p class="eyebrow">YOUR TICKET</p>
+          <div id="ticketNumber" class="ticket-number">---</div>
+          <p id="ticketStatus" class="muted">Your ticket will appear here.</p>
+          <div class="estimate"><span>Estimated wait</span><strong id="visitorWait">--</strong></div>
+          <div id="ticketQr" class="qr"></div>
+          <p class="small muted">Your ticket is stored in this browser for this demo.</p>
+        </div>
+      </div>
+      <div class="card status-card"><div><p class="eyebrow">CURRENT QUEUE</p><h3 id="visitorQueueCount">0 people waiting</h3></div><div class="big-wait" id="visitorAverage">-- min</div></div>
+    </section>
+
+    <section id="staff" class="panel">
+      <div class="section-head"><div><p class="eyebrow">COUNTER CONTROL</p><h2>Staff desk</h2></div><span class="pill warning">Demo controls</span></div>
+      <div class="grid two">
+        <div class="card">
+          <p class="eyebrow">NOW SERVING</p><div class="ticket-number" id="nowServing">---</div>
+          <p id="servingName" class="muted">No visitor is being served.</p>
+          <div class="button-row"><button id="callNextBtn" class="primary">Call next</button><button id="completeBtn" class="secondary">Mark completed</button></div>
+          <button id="addDemoBtn" class="outline full">＋ Add a demo visitor</button>
+          <button id="resetBtn" class="danger-link full">Reset demo queue</button>
+        </div>
+        <div class="card">
+          <p class="eyebrow">CHECK-IN QR CODE</p><h3>Let visitors join quickly</h3>
+          <p class="muted small">Visitors can scan this QR code with their phone camera. It opens the queue page and fills in the check-in action when hosted online.</p>
+          <div id="joinQr" class="qr large"></div>
+          <button id="copyLinkBtn" class="outline full">Copy check-in page link</button>
+          <p id="copyMessage" class="small muted"></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h3>Waiting list</h3><span class="muted small" id="staffCount">0 waiting</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Visitor</th><th>Service</th><th>Joined</th><th>Status</th></tr></thead><tbody id="queueTable"><tr><td colspan="5" class="empty">No visitors yet.</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="panel">
+      <div class="section-head"><div><p class="eyebrow">QUEUE INSIGHTS</p><h2>Live analytics</h2></div><span class="pill">Updates automatically</span></div>
+      <div class="stats">
+        <div class="card stat"><span>Waiting now</span><strong id="statWaiting">0</strong></div>
+        <div class="card stat"><span>Completed today (demo)</span><strong id="statCompleted">0</strong></div>
+        <div class="card stat"><span>Average service time</span><strong id="statAverage">--</strong></div>
+        <div class="card stat"><span>Prediction confidence</span><strong id="statConfidence">Low</strong></div>
+      </div>
+      <div class="card">
+        <h3>How the prediction works</h3>
+        <p class="muted">Estimated wait = people ahead × average service time. The average is calculated from completed demo visits. When there is not enough history, the system uses a clearly labelled starter estimate.</p>
+        <div class="formula">Estimated wait (minutes) = Queue position × Average service time</div>
+        <p class="small muted" id="confidenceNote">Confidence improves after more visitors are served.</p>
+      </div>
+      <div class="card">
+        <h3>Service history</h3><div id="historyList" class="history"><p class="muted">No completed visits yet.</p></div>
+      </div>
+    </section>
+
+    <footer><p>QueueGhost prototype · Uses anonymous queue activity · Demo data stays in this browser</p><p class="small">This is an estimate, not a guarantee. Actual waits can change.</p></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
